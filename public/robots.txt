@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://drep.in/sitemap.xml
+Sitemap: https://www.drep.in/sitemap.xml

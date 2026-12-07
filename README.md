@@ -87,7 +87,7 @@ rewrites need an equivalent SPA fallback.
 - `index.html` includes `LocalBusiness` / `ProfessionalService` and `WebSite` JSON-LD with
   `areaServed` Hyderabad, Karimnagar, Telangana and India, plus the 24/7 hours and offer catalogue.
 - `public/sitemap.xml` lists every route; `robots.txt` points to it.
-- Canonicals and the sitemap use **https://drep.in**. If the production domain changes, update
+- Canonicals and the sitemap use **https://www.drep.in**. If the production domain changes, update
   `BASE_URL` in `src/components/Layout.tsx`, `index.html` and `public/sitemap.xml`.
 
 ### Why `src/components/ui`?

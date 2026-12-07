@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { LOCATIONS } from "@/data/locations";
 import { initSite } from "@/lib/site";
 
-const BASE_URL = "https://drep.in";
+const BASE_URL = "https://www.drep.in";
 
 const META: Record<string, { title: string; description: string }> = {
   "/": {

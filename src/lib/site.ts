@@ -180,16 +180,23 @@ export function initSite() {
           `Name: ${name}\nPhone: ${phone}\nBusiness type: ${type}\n\nSent from the DREP website contact form.`,
         );
         if (success) {
+          const waText = `Hi DREP, I want to digitalize my business. My name: ${name}. My number: ${phone}. Business type: ${type}.`;
           success.replaceChildren();
-          success.append("Form service is temporarily unavailable — opening your email app. Press Send to reach ");
+          success.append("Form email service is temporarily unavailable. Send this request directly: ");
           const mail = document.createElement("a");
           mail.href = `mailto:sunil@drep.in?subject=${subject}&body=${body}`;
-          mail.textContent = "sunil@drep.in";
+          mail.textContent = "email sunil@drep.in";
           success.append(mail);
+          success.append(" or ");
+          const wa = document.createElement("a");
+          wa.href = `https://wa.me/917075785537?text=${encodeURIComponent(waText)}`;
+          wa.target = "_blank";
+          wa.rel = "noreferrer noopener";
+          wa.textContent = "WhatsApp us";
+          success.append(wa);
           success.append(".");
           success.style.display = "block";
-          success.classList.add("error");
-          window.location.href = mail.href;
+          success.classList.remove("error");
         }
       } finally {
         sending = false;
