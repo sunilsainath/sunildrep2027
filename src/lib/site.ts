@@ -181,13 +181,15 @@ export function initSite() {
         );
         if (success) {
           success.replaceChildren();
-          success.append("Couldn't reach the form service. ");
+          success.append("Form service is temporarily unavailable — opening your email app. Press Send to reach ");
           const mail = document.createElement("a");
           mail.href = `mailto:sunil@drep.in?subject=${subject}&body=${body}`;
-          mail.textContent = "Email sunil@drep.in instead";
+          mail.textContent = "sunil@drep.in";
           success.append(mail);
+          success.append(".");
           success.style.display = "block";
           success.classList.add("error");
+          window.location.href = mail.href;
         }
       } finally {
         sending = false;
