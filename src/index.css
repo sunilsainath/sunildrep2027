@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "./styles/site.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  shadcn-style design tokens for the gallery component.
+  The DREP site is dark maroon + cream, so the tokens mirror that palette.
+*/
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-background: #330409;
+  --color-foreground: #fff0dc;
+  --color-card: #47070f;
+  --color-card-foreground: #fff0dc;
+  --color-popover: #47070f;
+  --color-popover-foreground: #fff0dc;
+  --color-primary: #790b13;
+  --color-primary-foreground: #fff0dc;
+  --color-secondary: #540813;
+  --color-secondary-foreground: #fff0dc;
+  --color-muted: #540813;
+  --color-muted-foreground: #d2b8ac;
+  --color-accent: #fff0dc;
+  --color-accent-foreground: #4a0509;
+  --color-destructive: #c21a2a;
+  --color-destructive-foreground: #fff0dc;
+  --color-border: #6b1a22;
+  --color-input: #6b1a22;
+  --color-ring: #e8b3aa;
+  --color-chart-1: #790b13;
+  --color-chart-2: #fff0dc;
+  --color-chart-3: #e8b3aa;
+  --color-chart-4: #c21a2a;
+  --color-chart-5: #bea69b;
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.375rem;
+}
+
+html {
+  background: var(--color-background);
+}
