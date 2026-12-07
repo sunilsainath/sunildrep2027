@@ -1,12 +1,15 @@
 import { useEffect, useLayoutEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { LOCATIONS } from "@/data/locations";
 import { initSite } from "@/lib/site";
+
+const BASE_URL = "https://drep.in";
 
 const META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "DREP Software Solutions — Digitalize Your Business | Websites, Billing, Online Orders",
+    title: "Best Website Makers in Hyderabad & Karimnagar | DREP Software Solutions",
     description:
-      "DREP Software Solutions helps businesses get online, get organized and grow. Websites, online stores, billing & marketing — done for you. Based in Karimnagar, serving clients worldwide.",
+      "DREP Software Solutions builds websites, online stores, GST billing and Google growth for businesses in Hyderabad and Karimnagar. Plans from ₹24,999, live in 14 days.",
   },
   "/services": {
     title: "Services — Websites, Stores, Billing & Growth | DREP Software Solutions",
@@ -34,6 +37,13 @@ const META: Record<string, { title: string; description: string }> = {
   },
 };
 
+for (const location of Object.values(LOCATIONS)) {
+  META[`/${location.slug}`] = {
+    title: location.metaTitle,
+    description: location.metaDescription,
+  };
+}
+
 const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? "active" : undefined);
 
 export default function Layout() {
@@ -45,12 +55,25 @@ export default function Layout() {
 
   useEffect(() => {
     const key = pathname.replace(/\/+$/, "") || "/";
+    const known = Boolean(META[key]);
     const meta = META[key] ?? {
       title: "Page not found — DREP Software Solutions",
       description: "The page you are looking for could not be found.",
     };
+    const canonical = BASE_URL + (key === "/" ? "/" : `${key}/`);
+    const set = (selector: string, attr: string, value: string) => {
+      document.querySelector(selector)?.setAttribute(attr, value);
+    };
+
     document.title = meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    set('meta[name="description"]', "content", meta.description);
+    set('link[rel="canonical"]', "href", canonical);
+    set('meta[property="og:title"]', "content", meta.title);
+    set('meta[property="og:description"]', "content", meta.description);
+    set('meta[property="og:url"]', "content", canonical);
+    set('meta[name="twitter:title"]', "content", meta.title);
+    set('meta[name="twitter:description"]', "content", meta.description);
+    set('meta[name="robots"]', "content", known ? "index,follow" : "noindex,follow");
 
     const nav = document.getElementById("mainNav");
     const btn = document.getElementById("menuBtn");
@@ -142,6 +165,8 @@ export default function Layout() {
             <Link to="/pricing">Pricing</Link>
             <Link to="/faq">FAQ</Link>
             <Link to="/contact">Contact</Link>
+            <Link to="/website-design-hyderabad">Hyderabad</Link>
+            <Link to="/website-design-karimnagar">Karimnagar</Link>
           </div>
           <div>
             <h2>Contact</h2>

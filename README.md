@@ -36,23 +36,27 @@ src/
     ui/picture-rail-gallery.tsx  # the gallery component (shadcn-style)
     ui/orbit-delivery-hero.tsx   # 3D globe/courier scene (exports GlobeScene)
   pages/
-    HomePage.tsx                 # hero, services preview, callouts, CTA
+    HomePage.tsx                 # hero, services preview, locations, callouts, CTA
     ServicesPage.tsx             # all services + process
     WorkPage.tsx                 # gallery of delivered sites
     PricingPage.tsx              # Launch / Growth / Scale
     FaqPage.tsx                  # FAQ
     ContactPage.tsx              # contact panel + lead form
+    LocationPage.tsx             # reusable Hyderabad / Karimnagar SEO page
     NotFoundPage.tsx             # 404
   data/
     portfolio.ts                 # websites shown on the rail
     services.ts                  # service copy
+    locations.ts                 # local SEO content for both cities
   lib/
     site.ts                      # menu, reveal, FAQ, form, scroll interactions
     utils.ts                     # cn() helper for shadcn components
 public/
-  brand/                         # logo mark, favicons, touch icon
+  brand/                         # logo mark, favicons, touch icon, OG image
   orbit/models/*.glb             # globe + courier models
   images/portfolio/*.jpg         # gallery artwork/screenshots
+  sitemap.xml                    # all routes
+  robots.txt                     # crawl + sitemap
   _redirects                     # Netlify SPA fallback
 vercel.json                      # Vercel SPA fallback
 ```
@@ -67,10 +71,24 @@ vercel.json                      # Vercel SPA fallback
 | `/pricing` | Launch, Growth and Scale plans |
 | `/faq` | Owner questions |
 | `/contact` | Free roadmap form and contact details |
+| `/website-design-hyderabad` | Local SEO page targeting “best website makers in Hyderabad” |
+| `/website-design-karimnagar` | Local SEO page targeting “best website makers in Karimnagar” |
 
 Routing is client-side. `vercel.json` and `public/_redirects` rewrite unknown paths to `index.html` so
 direct visits to `/services`, `/work`, etc. work on Vercel, Netlify and similar hosts. Static hosts without
 rewrites need an equivalent SPA fallback.
+
+## Local SEO
+
+- The two location pages carry unique copy, an H1 with the exact target phrase, service-area chips, FAQs
+  and internal links back to services, work, pricing and contact.
+- Home, header/footer links and the footer location links all point at the location pages.
+- Titles, descriptions, canonical URLs, Open Graph and Twitter tags update per route in `Layout.tsx`.
+- `index.html` includes `LocalBusiness` / `ProfessionalService` and `WebSite` JSON-LD with
+  `areaServed` Hyderabad, Karimnagar, Telangana and India, plus the 24/7 hours and offer catalogue.
+- `public/sitemap.xml` lists every route; `robots.txt` points to it.
+- Canonicals and the sitemap use **https://drep.in**. If the production domain changes, update
+  `BASE_URL` in `src/components/Layout.tsx`, `index.html` and `public/sitemap.xml`.
 
 ### Why `src/components/ui`?
 

@@ -79,6 +79,37 @@ export default function HomePage() {
             </Link>
           </div>
 
+          <div className="home-locations">
+            <div className="sec-head split reveal">
+              <div>
+                <span className="eyebrow">Serving Telangana</span>
+                <h2>
+                  Website makers in <span className="accent">Hyderabad &amp; Karimnagar.</span>
+                </h2>
+              </div>
+              <div>
+                <p>
+                  Based in Karimnagar, working with businesses across Hyderabad, Telangana and around the globe.
+                </p>
+              </div>
+            </div>
+
+            <div className="home-location-links">
+              <Link to="/website-design-hyderabad" className="home-location-link reveal">
+                Best website makers in Hyderabad
+                <span>
+                  Hyderabad <span className="arrow">→</span>
+                </span>
+              </Link>
+              <Link to="/website-design-karimnagar" className="home-location-link reveal">
+                Best website makers in Karimnagar
+                <span>
+                  Karimnagar <span className="arrow">→</span>
+                </span>
+              </Link>
+            </div>
+          </div>
+
           <div className="home-cta reveal">
             <span className="eyebrow">
               Free to start
