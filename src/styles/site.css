@@ -501,6 +501,13 @@ canvas{ display:block; }
 .lead-card select option{ background:#540813; color:var(--text); }
 .lead-card .btn{ margin-top:26px; }
 .form-note{ margin-top:12px; text-align:center; font-size:10.5px; color:#BEA69B; }
+.form-alt{ margin-top:10px; text-align:center; font-size:11px; color:var(--muted-2); }
+.form-alt a{ color:var(--text); text-decoration:underline; text-underline-offset:2px; }
+.sent-banner{
+  margin-bottom:18px; padding:14px 18px; border-radius:12px;
+  border:1px solid rgba(255,240,220,.35); background:rgba(255,240,220,.08);
+  color:#FFE9D4; font-size:13px; text-align:center;
+}
 .success{
   display:none; margin-top:14px; padding:10px 12px; border-radius:9px;
   background:rgba(255,240,220,.1); border:1px solid rgba(255,240,220,.3);

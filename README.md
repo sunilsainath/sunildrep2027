@@ -90,6 +90,13 @@ rewrites need an equivalent SPA fallback.
 - Canonicals and the sitemap use **https://www.drep.in**. If the production domain changes, update
   `BASE_URL` in `src/components/Layout.tsx`, `index.html` and `public/sitemap.xml`.
 
+## Contact form
+
+The contact form posts **natively** to FormSubmit.co at `sunil@drep.in` (no AJAX, so no hanging fetch),
+then returns to `/contact/?sent=1` where the success banner is shown. The first submission sends an
+activation email to `sunil@drep.in` — click the “Activate Form” link once. Direct email and WhatsApp
+links sit under the form as backups.
+
 ### Why `src/components/ui`?
 
 shadcn/ui's CLI writes generated components to `components/ui` and imports them with the

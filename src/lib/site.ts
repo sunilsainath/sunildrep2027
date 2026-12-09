@@ -137,78 +137,35 @@ export function initSite() {
     cleanups.push(() => btn.removeEventListener("click", onClick));
   });
 
-  // ---------- lead form -> FormSubmit.co (sunil@drep.in) ----------
+  // ---------- lead form -> FormSubmit.co (native post) ----------
   const form = document.getElementById("leadForm") as HTMLFormElement | null;
   if (form) {
-    const success = document.getElementById("formSuccess");
+    const next = form.querySelector<HTMLInputElement>('input[name="_next"]');
     const btn = form.querySelector<HTMLButtonElement>("button[type=submit]");
     const defaultLabel = btn?.innerHTML ?? "";
-    let sending = false;
 
-    const showMessage = (message: string, error = false) => {
-      if (!success) return;
-      success.textContent = message;
-      success.style.display = "block";
-      success.classList.toggle("error", error);
-    };
-
-    const onSubmit = async (e: Event) => {
-      e.preventDefault();
-      if (sending) return;
-      sending = true;
-      if (success) success.style.display = "none";
+    const onSubmit = () => {
+      if (next) next.value = `${window.location.origin}/contact/?sent=1`;
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "Sending…";
-      }
-
-      try {
-        const response = await fetch("https://formsubmit.co/ajax/sunil@drep.in", {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(form),
-        });
-        if (!response.ok) throw new Error(`FormSubmit responded ${response.status}`);
-        form.reset();
-        showMessage("✓ Done! We'll get back to you within 4 working hours.");
-      } catch {
-        const name = form.querySelector<HTMLInputElement>('input[name="name"]')?.value.trim() || "";
-        const phone = form.querySelector<HTMLInputElement>('input[type="tel"]')?.value.trim() || "";
-        const type = form.querySelector<HTMLSelectElement>('select[name="type"]')?.value || "";
-        const subject = encodeURIComponent(`Roadmap request — ${name || "DREP website"}`);
-        const body = encodeURIComponent(
-          `Name: ${name}\nPhone: ${phone}\nBusiness type: ${type}\n\nSent from the DREP website contact form.`,
-        );
-        if (success) {
-          const waText = `Hi DREP, I want to digitalize my business. My name: ${name}. My number: ${phone}. Business type: ${type}.`;
-          success.replaceChildren();
-          success.append("Form email service is temporarily unavailable. Send this request directly: ");
-          const mail = document.createElement("a");
-          mail.href = `mailto:sunil@drep.in?subject=${subject}&body=${body}`;
-          mail.textContent = "email sunil@drep.in";
-          success.append(mail);
-          success.append(" or ");
-          const wa = document.createElement("a");
-          wa.href = `https://wa.me/917075785537?text=${encodeURIComponent(waText)}`;
-          wa.target = "_blank";
-          wa.rel = "noreferrer noopener";
-          wa.textContent = "WhatsApp us";
-          success.append(wa);
-          success.append(".");
-          success.style.display = "block";
-          success.classList.remove("error");
-        }
-      } finally {
-        sending = false;
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = defaultLabel;
-        }
+        btn.innerHTML = "Redirecting…";
       }
     };
 
+    const onPageShow = () => {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = defaultLabel;
+      }
+    };
+
+    // Do not preventDefault: the browser posts to FormSubmit and returns via _next.
     form.addEventListener("submit", onSubmit);
-    cleanups.push(() => form.removeEventListener("submit", onSubmit));
+    window.addEventListener("pageshow", onPageShow);
+    cleanups.push(() => {
+      form.removeEventListener("submit", onSubmit);
+      window.removeEventListener("pageshow", onPageShow);
+    });
   }
 
   // ---------- smooth anchors ----------
