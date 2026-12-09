@@ -68,7 +68,7 @@ export default function ContactPage() {
 
               <label>
                 Your name*
-                <input required name="name" placeholder="e.g. Rahul Gupta" autoComplete="name" />
+                <input required name="name" placeholder="e.g. Rakesh Nagam" autoComplete="name" />
               </label>
               <label>
                 Phone / WhatsApp*
